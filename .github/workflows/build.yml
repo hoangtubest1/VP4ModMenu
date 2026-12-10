@@ -1,0 +1,28 @@
+name: Build VP4ModMenu.dylib (iOS ARM64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile VP4ModMenu.dylib (Standalone for TrollFools)
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang++ -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 \
+            -dynamiclib -fobjc-arc -std=c++17 -O2 -Wall \
+            -framework UIKit -framework Foundation \
+            -install_name @rpath/VP4ModMenu.dylib \
+            VP4ModMenu.mm -o VP4ModMenu.dylib
+          ldid -S VP4ModMenu.dylib || codesign -f -s - VP4ModMenu.dylib
+
+      - name: Upload VP4ModMenu.dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: VP4ModMenu-dylib
+          path: VP4ModMenu.dylib

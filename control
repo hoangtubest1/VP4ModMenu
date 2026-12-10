@@ -1,0 +1,9 @@
+Package: com.pvta.vp4modmenu
+Name: VP4ModMenu
+Version: 4.33-1
+Architecture: iphoneos-arm64
+Description: Toggleable Mod Menu for Virtual Pool 4 (TrollFools / Jailbreak)
+Maintainer: PVTA
+Author: PVTA
+Section: Tweaks
+Depends: firmware (>= 15.0)
