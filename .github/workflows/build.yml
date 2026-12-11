@@ -16,7 +16,7 @@ jobs:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           clang++ -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 \
             -dynamiclib -fobjc-arc -std=c++17 -O2 -Wall \
-            -framework UIKit -framework Foundation \
+            -framework UIKit -framework Foundation -framework CoreGraphics -framework QuartzCore \
             -install_name @rpath/VP4ModMenu.dylib \
             VP4ModMenu.mm -o VP4ModMenu.dylib
           ldid -S VP4ModMenu.dylib || codesign -f -s - VP4ModMenu.dylib
